@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indicadores de Ações</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark border-bottom border-secondary px-3">
+    <span class="navbar-brand fw-bold fs-5">📈 Indicadores B3</span>
+    <div class="d-flex align-items-center gap-3">
+      <span class="text-secondary small">PETR4 · ITUB4 · VALE3</span>
+      <button id="theme-toggle" onclick="toggleTheme()">🌙 Dark</button>
+    </div>
+  </nav>
+
+  <script>
+    const THEME_KEY = 'b3-theme';
+
+    const CHART_THEMES = {
+      dark:  { bg: '#1e1e2e', grid: '#2e2e3e', font: '#e0e0e0' },
+      light: { bg: '#ffffff', grid: '#e0e0e0', font: '#333333' },
+    };
+
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        document.body.classList.add('light-mode');
+        document.documentElement.setAttribute('data-bs-theme', 'light');
+        document.getElementById('theme-toggle').textContent = '☀️ Light';
+      } else {
+        document.body.classList.remove('light-mode');
+        document.documentElement.setAttribute('data-bs-theme', 'dark');
+        document.getElementById('theme-toggle').textContent = '🌙 Dark';
+      }
+
+      const c = CHART_THEMES[theme];
+      document.querySelectorAll('.plotly-chart').forEach(function(el) {
+        Plotly.relayout(el, {
+          paper_bgcolor: c.bg,
+          plot_bgcolor:  c.bg,
+          'xaxis.gridcolor': c.grid,
+          'yaxis.gridcolor': c.grid,
+          'font.color': c.font,
+          'title.font.color': c.font,
+        });
+      });
+    }
+
+    function toggleTheme() {
+      const current = localStorage.getItem(THEME_KEY) || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    }
+
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+  </script>
+
+  <div class="container-fluid py-4">
+    {% block content %}{% endblock %}
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

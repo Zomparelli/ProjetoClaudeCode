@@ -1,0 +1,81 @@
+/* --- Dark (padrão) --- */
+body {
+  background-color: #13131f;
+  color: #e0e0e0;
+}
+
+.navbar {
+  background-color: #0d0d1a !important;
+}
+
+/* --- Light mode --- */
+body.light-mode {
+  background-color: #f4f6f9;
+  color: #1a1a2e;
+}
+
+body.light-mode .navbar {
+  background-color: #ffffff !important;
+  border-color: #dee2e6 !important;
+}
+
+body.light-mode .navbar .navbar-brand,
+body.light-mode .navbar .text-secondary {
+  color: #555 !important;
+}
+
+body.light-mode .card {
+  background-color: #ffffff !important;
+  border-color: #dee2e6 !important;
+}
+
+body.light-mode .card .text-white {
+  color: #1a1a2e !important;
+}
+
+body.light-mode .card .text-secondary {
+  color: #666 !important;
+}
+
+body.light-mode .metric-label {
+  color: #888;
+}
+
+#theme-toggle {
+  cursor: pointer;
+  border: 1px solid #444;
+  background: transparent;
+  color: inherit;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+body.light-mode #theme-toggle {
+  border-color: #aaa;
+}
+
+.card {
+  border-radius: 10px;
+}
+
+.metric-block {
+  min-width: 90px;
+}
+
+.metric-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #888;
+  margin-bottom: 2px;
+}
+
+.metric-value {
+  line-height: 1.1;
+}
+
+.stock-section:last-child {
+  margin-bottom: 0 !important;
+}
