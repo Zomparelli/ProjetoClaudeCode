@@ -27,3 +27,22 @@ Single-page Flask dashboard for Brazilian stocks (B3).
 **Adding a new ticker:** add it to the `TICKERS` dict in `data.py` — no other changes needed.
 
 **Theme system:** CSS class `light-mode` on `<body>` + Bootstrap `data-bs-theme="light"` on `<html>` control the light theme. Chart colors are updated client-side via `Plotly.relayout` in `base.html`.
+
+## GitHub
+
+Repository: https://github.com/Zomparelli/ProjetoClaudeCode
+
+**Auto-push:** a `post-commit` git hook pushes to `origin/main` automatically after every commit. No manual `git push` needed.
+
+**Workflow for updates:**
+```bash
+git add <files>
+git commit -m "description of change"
+# push happens automatically via .git/hooks/post-commit
+```
+
+**Requirements:**
+- GitHub CLI (`gh`) installed and authenticated (`gh auth status`)
+- Remote `origin` points to `https://github.com/Zomparelli/ProjetoClaudeCode.git`
+
+**Whenever making changes to the project, always commit and let the hook push to GitHub.**
